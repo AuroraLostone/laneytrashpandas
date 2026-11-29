@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laney College | Waste Guide</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f8f4;
+            color: #26352b;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #17244d;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            font-size: 22px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #949fd0;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 85px 20px;
+            background: linear-gradient(
+                135deg, #d9eddf, #eff7ed
+            );
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: #174d35;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.7;
+            font-size: 17px;
+        }
+
+        .hero button {
+            margin-top: 30px;
+            padding: 14px 28px;
+            background-color: #26734d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .hero button:hover {
+            background-color: #174d35;
+        }
+
+        /* About Section */
+        .about {
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .about h2 {
+            color: #174d35;
+            font-size: 28px;
+            margin-bottom: 18px;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.8;
+            color: #526157;
+        }
+
+        /* Waste Categories */
+        .categories {
+            padding: 35px 8% 65px;
+            text-align: center;
+        }
+
+        .categories h2 {
+            color: #174d35;
+            margin-bottom: 30px;
+        }
+
+        .card-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 260px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card .icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #66736a;
+            line-height: 1.5;
+        }
+
+        /* Chatbot Section */
+        .chat-section {
+            background-color: #e4f0e6;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .chat-section h2 {
+            color: #174d35;
+            margin-bottom: 12px;
+        }
+
+        .chat-section p {
+            margin-bottom: 25px;
+            color: #526157;
+        }
+
+        .chat-box {
+            max-width: 600px;
+            margin: auto;
+            display: flex;
+            background: white;
+            padding: 8px;
+            border-radius: 30px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .chat-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 12px 18px;
+            font-size: 15px;
+            border-radius: 30px;
+            min-width: 0;
+        }
+
+        .chat-box button {
+            background-color: #26734d;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 22px;
+            cursor: pointer;
+        }
+
+        .chat-box button:hover {
+            background-color: #174d35;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #174d35;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 18px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .chat-box {
+                border-radius: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <h2>🌱 Laney Waste Guide</h2>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="map.html">Campus Map</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Waste Less. Do More.</h1>
+
+        <p>
+            Welcome to the Laney College Waste Guide!
+            Find out where to properly dispose of your trash,
+            recycling, and compost while helping keep our
+            campus clean and sustainable.
+        </p>
+
+        <button onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">
+            Explore Waste Categories
+        </button>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <h2>About the Waste Guide</h2>
+
+        <p>
+            Knowing where to throw away everyday items can be confusing.
+            This website was created to help Laney College students
+            easily identify the correct disposal locations around campus.
+            Whether you have a plastic bottle, leftover food, or general
+            trash, our goal is to make recycling and composting easier
+            for everyone. Together, we can create a cleaner and greener
+            Laney College!
+        </p>
+    </section>
+
+    <!-- Waste Categories -->
+    <section class="categories" id="categories">
+        <h2>Know Where Your Waste Goes</h2>
+
+        <div class="card-container">
+
+            <div class="card">
+                <div class="icon">🗑️</div>
+                <h3>Trash</h3>
+                <p>
+                    For items that cannot be recycled or composted.
+                    Place general waste in designated trash bins.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">♻️</div>
+                <h3>Recycling</h3>
+                <p>
+                    For accepted recyclable materials such as
+                    bottles, cans, and clean paper.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🌿</div>
+                <h3>Compost</h3>
+                <p>
+                    For accepted organic materials such as
+                    food scraps and other compostable items.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Chatbot Section -->
+    <section class="chat-section">
+        <h2>Not Sure Where It Goes?</h2>
+
+        <p>
+            Ask our waste guide! Type an item below to get started.
+        </p>
+
+        <div class="chat-box">
+            <input
+                type="text"
+                id="userQuestion"
+                placeholder="Where should I throw away a plastic bottle?"
+            >
+
+            <button onclick="askQuestion()">Ask</button>
+        </div>
+
+        <p id="chatResponse" style="margin-top:20px;"></p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Laney College Waste Guide | Building a Greener Campus 🌎</p>
+    </footer>
+
+    <script>
+        function askQuestion() {
+            const question = document
+                .getElementById("userQuestion")
+                .value.toLowerCase();
+
+            const response = document
+                .getElementById("chatResponse");
+
+            if (question.trim() === "") {
+                response.innerText = "Please enter an item first!";
+            } 
+            else if (
+                question.includes("bottle") ||
+                question.includes("can") ||
+                question.includes("plastic") ||
+                question.includes("paper")
+            ) {
+                response.innerText =
+                    "This item may belong in recycling! Check the campus map for nearby recycling bins.";
+            } 
+            else if (
+                question.includes("food") ||
+                question.includes("banana") ||
+                question.includes("apple") ||
+                question.includes("scraps")
+            ) {
+                response.innerText =
+                    "This item may belong in compost! Look for a designated compost bin on campus.";
+            } 
+            else {
+                response.innerText =
+                    "This item may belong in general trash. Check the campus map for nearby disposal locations.";
+            }
+        }
+    </script>
+
+</body>
+</html>
