@@ -14,363 +14,574 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f5f8f4;
-            color: #26352b;
+            font-family: "Trebuchet MS", Arial, sans-serif;
+            background-color: #c5a77d;
+            color: #3c2b1c;
+            height: 100dvh;
+            overflow: hidden;
         }
 
-        /* Navigation Bar */
-        nav {
-            background-color: #17244d;
-            color: white;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        nav h2 {
-            font-size: 22px;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 30px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        nav a:hover {
-            color: #949fd0;
-        }
-
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            padding: 85px 20px;
-            background: linear-gradient(
-                135deg, #d9eddf, #eff7ed
-            );
-        }
-
-        .hero h1 {
-            font-size: 42px;
-            color: #174d35;
-            margin-bottom: 20px;
-        }
-
-        .hero p {
-            max-width: 650px;
-            margin: auto;
-            line-height: 1.7;
-            font-size: 17px;
-        }
-
-        .hero button {
-            margin-top: 30px;
-            padding: 14px 28px;
-            background-color: #26734d;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        .hero button:hover {
-            background-color: #174d35;
-        }
-
-        /* About Section */
-        .about {
-            text-align: center;
-            padding: 55px 20px;
-        }
-
-        .about h2 {
-            color: #174d35;
-            font-size: 28px;
-            margin-bottom: 18px;
-        }
-
-        .about p {
-            max-width: 750px;
-            margin: auto;
-            line-height: 1.8;
-            color: #526157;
-        }
-
-        /* Waste Categories */
-        .categories {
-            padding: 35px 8% 65px;
-            text-align: center;
-        }
-
-        .categories h2 {
-            color: #174d35;
-            margin-bottom: 30px;
-        }
-
-        .card-container {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
-        }
-
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            width: 260px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.07);
-            transition: transform 0.2s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-        }
-
-        .card .icon {
-            font-size: 42px;
-            margin-bottom: 15px;
-        }
-
-        .card h3 {
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            color: #66736a;
-            line-height: 1.5;
-        }
-
-        /* Chatbot Section */
-        .chat-section {
-            background-color: #e4f0e6;
-            padding: 60px 20px;
-            text-align: center;
-        }
-
-        .chat-section h2 {
-            color: #174d35;
-            margin-bottom: 12px;
-        }
-
-        .chat-section p {
-            margin-bottom: 25px;
-            color: #526157;
-        }
-
-        .chat-box {
+        /* Main App */
+        .app {
+            height: 100dvh;
             max-width: 600px;
             margin: auto;
             display: flex;
-            background: white;
-            padding: 8px;
-            border-radius: 30px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+            flex-direction: column;
+            background-color: #dfc69e;
+            background-image:
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 3px,
+                    rgba(92, 61, 30, 0.035) 4px
+                );
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Header */
+        header {
+            background: #69482e;
+            color: #f8e8c8;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 5px solid #49301e;
+            flex-shrink: 0;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.12);
+        }
+
+        header h2 {
+            font-size: 21px;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px #3c291a;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+        }
+
+        .screen {
+            display: none;
+            height: 100%;
+            min-height: 0;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        /* Welcome Text */
+        .welcome {
+            font-size: 25px;
+            color: #51351f;
+            margin-bottom: 6px;
+            text-shadow: 1px 1px #f8e6c5;
+            transform: rotate(-1deg);
+        }
+
+        .subtitle {
+            color: #725439;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        /* Speech Bubble */
+        .speech {
+            position: relative;
+            background: #fff4d9;
+            border: 3px solid #49301e;
+            border-radius: 22px 18px 24px 16px;
+            padding: 14px 18px;
+            max-width: 350px;
+            width: 95%;
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 1.4;
+            color: #49301e;
+            box-shadow: 5px 5px 0 #8a6542;
+            margin-bottom: 20px;
+
+            /* Animation starts hidden */
+            opacity: 0;
+            transform: scale(0.3) rotate(-8deg);
+            transform-origin: bottom center;
+            animation: bubblePop 0.75s cubic-bezier(.17,.89,.32,1.4)
+                       0.5s forwards;
+        }
+
+        /* Comic speech bubble tail */
+        .speech::after {
+            content: "";
+            position: absolute;
+            bottom: -17px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 13px solid transparent;
+            border-right: 13px solid transparent;
+            border-top: 17px solid #49301e;
+        }
+
+        .speech::before {
+            content: "";
+            position: absolute;
+            bottom: -11px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 14px solid #fff4d9;
+            z-index: 1;
+        }
+
+        /* Speech Bubble Animation */
+        @keyframes bubblePop {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) rotate(-8deg);
+            }
+
+            65% {
+                opacity: 1;
+                transform: scale(1.12) rotate(3deg);
+            }
+
+            85% {
+                transform: scale(0.95) rotate(-1deg);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        /* Mascot Hero Image */
+        .mascot-container {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            min-height: 0;
+            margin: 8px 0 16px;
+        }
+
+        .mascot-image {
+            width: 100%;
+            max-width: 330px;
+            height: 100%;
+            max-height: 290px;
+            object-fit: contain;
+            filter: drop-shadow(5px 6px 0 rgba(70, 43, 23, 0.3));
+        }
+
+        /* Search Section */
+        .search-title {
+            font-size: 19px;
+            color: #51351f;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px #f8e6c5;
+        }
+
+        .chat-box {
+            display: flex;
+            width: 100%;
+            max-width: 430px;
+            background: #fff4d9;
+            border: 3px solid #49301e;
+            border-radius: 12px;
+            padding: 5px;
+            box-shadow: 4px 4px 0 #8a6542;
         }
 
         .chat-box input {
             flex: 1;
+            min-width: 0;
             border: none;
             outline: none;
-            padding: 12px 18px;
-            font-size: 15px;
-            border-radius: 30px;
-            min-width: 0;
+            padding: 12px;
+            font-size: 14px;
+            background: transparent;
+            color: #49301e;
+        }
+
+        .chat-box input::placeholder {
+            color: #987d5b;
         }
 
         .chat-box button {
-            background-color: #26734d;
+            border: 2px solid #49301e;
+            background: #a65e36;
             color: white;
+            border-radius: 8px;
+            padding: 10px 17px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 2px 2px 0 #49301e;
+        }
+
+        .chat-box button:active {
+            transform: translate(2px, 2px);
+            box-shadow: none;
+        }
+
+        /* Chat Response */
+        #chatResponse {
+            margin-top: 12px;
+            font-size: 14px;
+            line-height: 1.4;
+            max-width: 400px;
+            color: #51351f;
+            font-weight: bold;
+            min-height: 20px;
+        }
+
+        /* Bottom Navigation */
+        nav {
+            display: flex;
+            background: #69482e;
+            border-top: 5px solid #49301e;
+            flex-shrink: 0;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        nav button {
+            flex: 1;
             border: none;
-            border-radius: 25px;
-            padding: 12px 22px;
+            border-right: 1px solid rgba(255,255,255,0.15);
+            background: transparent;
+            padding: 11px 5px;
+            color: #e4cba5;
+            font-size: 13px;
             cursor: pointer;
         }
 
-        .chat-box button:hover {
-            background-color: #174d35;
+        nav button:last-child {
+            border-right: none;
         }
 
-        /* Footer */
-        footer {
-            background-color: #174d35;
-            color: white;
-            text-align: center;
-            padding: 22px;
+        nav button span {
+            display: block;
+            font-size: 22px;
+            margin-bottom: 3px;
+        }
+
+        nav button.active {
+            background: #9a7049;
+            color: #fff4d9;
+            font-weight: bold;
+        }
+
+        /* Map Screen */
+        .map-placeholder {
+            width: 100%;
+            height: 65%;
+            max-height: 450px;
+            background: #c8ad83;
+            border: 3px dashed #69482e;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 12px;
+            color: #51351f;
+            box-shadow: 5px 5px 0 #8a6542;
+        }
+
+        .map-placeholder .map-icon {
+            font-size: 55px;
+        }
+
+        /* About Screen */
+        .about-image {
+            width: 180px;
+            height: 160px;
+            background: #c8ad83;
+            border: 3px solid #49301e;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 55px;
+            margin-bottom: 20px;
+            box-shadow: 5px 5px 0 #8a6542;
+        }
+
+        .about-screen h2 {
+            color: #51351f;
+            margin-bottom: 12px;
+            font-size: 25px;
+        }
+
+        .about-screen p {
+            color: #725439;
+            line-height: 1.6;
             font-size: 14px;
+            max-width: 380px;
+            background: #fff0d1;
+            border: 2px solid #69482e;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 4px 4px 0 #8a6542;
         }
 
-        @media (max-width: 600px) {
-            nav {
-                flex-direction: column;
-                gap: 15px;
+        /* Smaller Phones */
+        @media (max-height: 700px) {
+            header {
+                padding: 10px;
             }
 
-            nav ul {
-                gap: 18px;
+            main {
+                padding: 10px;
             }
 
-            .hero h1 {
-                font-size: 32px;
+            .welcome {
+                font-size: 21px;
             }
 
-            .chat-box {
-                border-radius: 15px;
+            .subtitle {
+                margin-bottom: 7px;
+            }
+
+            .speech {
+                padding: 10px 14px;
+                margin-bottom: 15px;
+                font-size: 14px;
+            }
+
+            .mascot-container {
+                margin: 4px 0 10px;
+            }
+
+            .mascot-image {
+                max-height: 220px;
+            }
+
+            .search-title {
+                font-size: 17px;
             }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            .speech {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+        }
+
     </style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
-    <nav>
-        <h2>🌱 Laney Waste Guide</h2>
+<div class="app">
 
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="map.html">Campus Map</a></li>
-        </ul>
+    <!-- HEADER -->
+    <header>
+        <h2>🌱 LANEY WASTE GUIDE</h2>
+    </header>
+
+
+    <main>
+
+        <!-- CHAT / HOME SCREEN -->
+        <section class="screen active" id="chatScreen">
+
+            <h1 class="welcome">Meet Your Waste Buddies!</h1>
+
+            <!-- SPEECH BUBBLE -->
+            <div class="speech">
+                What are you throwing away?
+            </div>
+
+            <!-- SINGLE MASCOT IMAGE -->
+            <div class="mascot-container">
+
+                <!-- Replace mascot.png with your actual image filename -->
+                <img
+                    src="mascot.jpg"
+                    alt="Laney College waste-sorting raccoon mascots"
+                    class="mascot-image"
+                >
+
+            </div>
+
+            <!-- SEARCH BOX -->
+
+
+            <div class="chat-box">
+
+                <input
+                    type="text"
+                    id="userQuestion"
+                    placeholder="Enter an item..."
+                    onkeydown="if(event.key === 'Enter') askQuestion()"
+                >
+
+                <button onclick="askQuestion()">ASK!</button>
+
+            </div>
+
+            <p id="chatResponse"></p>
+
+        </section>
+
+
+        <!-- MAP SCREEN -->
+        <section class="screen" id="mapScreen">
+
+            <h1 class="welcome">Campus Map</h1>
+
+            <p class="subtitle">
+                Find the nearest waste bins around campus.
+            </p>
+
+            <div class="map-placeholder">
+
+                <div class="map-icon">📍</div>
+
+                <h3>Campus Map Coming Soon</h3>
+
+                <p>Your interactive map will go here.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SCREEN -->
+        <section class="screen about-screen" id="aboutScreen">
+
+            <div class="about-image">
+                📷
+            </div>
+
+            <h2>About Our Project</h2>
+
+            <p>
+                Welcome to the Laney College Waste Guide!
+
+                This project helps students figure out where
+                their waste belongs and find the right disposal
+                locations around campus.
+
+                <br><br>
+
+                Replace this text and image with your actual
+                project information later!
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav>
+
+        <button onclick="showScreen('mapScreen', this)">
+            <span>📍</span>
+            Map
+        </button>
+
+        <button class="active" onclick="showScreen('chatScreen', this)">
+            <span>💬</span>
+            Chat
+        </button>
+
+        <button onclick="showScreen('aboutScreen', this)">
+            <span>ℹ️</span>
+            About
+        </button>
+
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <h1>Waste Less. Do More.</h1>
+</div>
 
-        <p>
-            Welcome to the Laney College Waste Guide!
-            Find out where to properly dispose of your trash,
-            recycling, and compost while helping keep our
-            campus clean and sustainable.
-        </p>
 
-        <button onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">
-            Explore Waste Categories
-        </button>
-    </section>
+<script>
 
-    <!-- About Section -->
-    <section class="about">
-        <h2>About the Waste Guide</h2>
+    // Switch between screens
+    function showScreen(screenId, button) {
 
-        <p>
-            Knowing where to throw away everyday items can be confusing.
-            This website was created to help Laney College students
-            easily identify the correct disposal locations around campus.
-            Whether you have a plastic bottle, leftover food, or general
-            trash, our goal is to make recycling and composting easier
-            for everyone. Together, we can create a cleaner and greener
-            Laney College!
-        </p>
-    </section>
+        document.querySelectorAll('.screen').forEach(screen => {
+            screen.classList.remove('active');
+        });
 
-    <!-- Waste Categories -->
-    <section class="categories" id="categories">
-        <h2>Know Where Your Waste Goes</h2>
+        document.getElementById(screenId).classList.add('active');
 
-        <div class="card-container">
+        document.querySelectorAll('nav button').forEach(btn => {
+            btn.classList.remove('active');
+        });
 
-            <div class="card">
-                <div class="icon">🗑️</div>
-                <h3>Trash</h3>
-                <p>
-                    For items that cannot be recycled or composted.
-                    Place general waste in designated trash bins.
-                </p>
-            </div>
+        button.classList.add('active');
 
-            <div class="card">
-                <div class="icon">♻️</div>
-                <h3>Recycling</h3>
-                <p>
-                    For accepted recyclable materials such as
-                    bottles, cans, and clean paper.
-                </p>
-            </div>
+    }
 
-            <div class="card">
-                <div class="icon">🌿</div>
-                <h3>Compost</h3>
-                <p>
-                    For accepted organic materials such as
-                    food scraps and other compostable items.
-                </p>
-            </div>
 
-        </div>
-    </section>
+    // Waste sorting chatbot
+    function askQuestion() {
 
-    <!-- Chatbot Section -->
-    <section class="chat-section">
-        <h2>Not Sure Where It Goes?</h2>
+        const question = document
+            .getElementById("userQuestion")
+            .value.toLowerCase().trim();
 
-        <p>
-            Ask our waste guide! Type an item below to get started.
-        </p>
+        const response = document.getElementById("chatResponse");
 
-        <div class="chat-box">
-            <input
-                type="text"
-                id="userQuestion"
-                placeholder="Where should I throw away a plastic bottle?"
-            >
-
-            <button onclick="askQuestion()">Ask</button>
-        </div>
-
-        <p id="chatResponse" style="margin-top:20px;"></p>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p>© 2026 Laney College Waste Guide | Building a Greener Campus 🌎</p>
-    </footer>
-
-    <script>
-        function askQuestion() {
-            const question = document
-                .getElementById("userQuestion")
-                .value.toLowerCase();
-
-            const response = document
-                .getElementById("chatResponse");
-
-            if (question.trim() === "") {
-                response.innerText = "Please enter an item first!";
-            } 
-            else if (
-                question.includes("bottle") ||
-                question.includes("can") ||
-                question.includes("plastic") ||
-                question.includes("paper")
-            ) {
-                response.innerText =
-                    "This item may belong in recycling! Check the campus map for nearby recycling bins.";
-            } 
-            else if (
-                question.includes("food") ||
-                question.includes("banana") ||
-                question.includes("apple") ||
-                question.includes("scraps")
-            ) {
-                response.innerText =
-                    "This item may belong in compost! Look for a designated compost bin on campus.";
-            } 
-            else {
-                response.innerText =
-                    "This item may belong in general trash. Check the campus map for nearby disposal locations.";
-            }
+        if (question === "") {
+            response.innerText = "Please enter an item first!";
+            return;
         }
-    </script>
+
+        else if (
+            question.includes("bottle") ||
+            question.includes("can") ||
+            question.includes("plastic") ||
+            question.includes("paper") ||
+            question.includes("cardboard")
+        ) {
+            response.innerText =
+                "♻️ RECYCLING! This item may belong in the recycling bin.";
+        }
+
+        else if (
+            question.includes("food") ||
+            question.includes("banana") ||
+            question.includes("apple") ||
+            question.includes("scraps") ||
+            question.includes("coffee") ||
+            question.includes("orange") ||
+            question.includes("napkin")
+        ) {
+            response.innerText =
+                "🌿 COMPOST! This item may belong in the compost bin.";
+        }
+
+        else {
+            response.innerText =
+                "🗑️ LANDFILL! This item may belong in the landfill bin.";
+        }
+
+    }
+
+</script>
 
 </body>
 </html>
