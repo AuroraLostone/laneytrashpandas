@@ -413,16 +413,19 @@
                 </div>
                 <div id="racoon-images">
                      <img
+                        id="compost-racoon-img"
                         src="compostRacoon.png"
                         alt="Laney College waste-sorting raccoon mascots"
                         class="mascot-image"
                     >
                     <img
+                        id="recycle-racoon-img"
                         src="recycleRacoon.png"
                         alt="Laney College waste-sorting raccoon mascots"
                         class="mascot-image"
                     >
                     <img
+                        id="trash-racoon-img"
                         src="trashRacoon.png"
                         alt="Laney College waste-sorting raccoon mascots"
                         class="mascot-image"
@@ -441,7 +444,7 @@
                     type="text"
                     id="userQuestion"
                     placeholder="Enter an item..."
-                    onkeydown="if(event.key === 'Enter') askQuestion()"
+                    onkeydown="handleKeyDown()"
                 >
 
                 <button onclick="askQuestion()">ASK!</button>

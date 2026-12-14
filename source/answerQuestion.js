@@ -23,12 +23,12 @@ export function answerWasteQuestion(question) {
             const phrase = words.slice(i, i + size).join(" ");
 
             // Step 5: Look up the phrase in the dictionary
-            if (Object.hasOwn(wasteDictionary, phrase)) {
-                return wasteDictionary[phrase];
+            if (phrase && Object.hasOwn(wasteDictionary, phrase)) {
+                return {"destination": wasteDictionary[phrase], "userItem": phrase};
             }
         }
     }
 
     // Step 6: No matching item was found
-    return "unknown";
+    return {"destination": "unknown", "userItem": question};
 }
