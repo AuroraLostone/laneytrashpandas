@@ -173,6 +173,7 @@
         .mascot-container {
             width: 100%;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             flex: 1;
@@ -238,17 +239,6 @@
         .chat-box button:active {
             transform: translate(2px, 2px);
             box-shadow: none;
-        }
-
-        /* Chat Response */
-        #chatResponse {
-            margin-top: 12px;
-            font-size: 14px;
-            line-height: 1.4;
-            max-width: 400px;
-            color: #51351f;
-            font-weight: bold;
-            min-height: 20px;
         }
 
         /* Bottom Navigation */
@@ -406,14 +396,16 @@
 
             <h1 class="welcome">Meet Your Waste Buddies!</h1>
 
-            <!-- SPEECH BUBBLE -->
-            <div class="speech">
-                What are you throwing away?
-            </div>
+           
 
             <!-- SINGLE MASCOT IMAGE -->
             <div class="mascot-container">
 
+
+                 <!-- SPEECH BUBBLE -->
+                <div id="speech-bubble" class="speech">
+                    What are you throwing away?
+                </div>
                 <!-- Replace mascot.png with your actual image filename -->
                 <img
                     src="mascot.jpg"
@@ -438,8 +430,6 @@
                 <button onclick="askQuestion()">ASK!</button>
 
             </div>
-
-            <p id="chatResponse"></p>
 
         </section>
 
@@ -516,72 +506,13 @@
 </div>
 
 
-<script>
-
-    // Switch between screens
-    function showScreen(screenId, button) {
-
-        document.querySelectorAll('.screen').forEach(screen => {
-            screen.classList.remove('active');
-        });
-
-        document.getElementById(screenId).classList.add('active');
-
-        document.querySelectorAll('nav button').forEach(btn => {
-            btn.classList.remove('active');
-        });
-
-        button.classList.add('active');
-
-    }
-
-
-    // Waste sorting chatbot
-    function askQuestion() {
-
-        const question = document
-            .getElementById("userQuestion")
-            .value.toLowerCase().trim();
-
-        const response = document.getElementById("chatResponse");
-
-        if (question === "") {
-            response.innerText = "Please enter an item first!";
-            return;
-        }
-
-        else if (
-            question.includes("bottle") ||
-            question.includes("can") ||
-            question.includes("plastic") ||
-            question.includes("paper") ||
-            question.includes("cardboard")
-        ) {
-            response.innerText =
-                "♻️ RECYCLING! This item may belong in the recycling bin.";
-        }
-
-        else if (
-            question.includes("food") ||
-            question.includes("banana") ||
-            question.includes("apple") ||
-            question.includes("scraps") ||
-            question.includes("coffee") ||
-            question.includes("orange") ||
-            question.includes("napkin")
-        ) {
-            response.innerText =
-                "🌿 COMPOST! This item may belong in the compost bin.";
-        }
-
-        else {
-            response.innerText =
-                "🗑️ LANDFILL! This item may belong in the landfill bin.";
-        }
-
-    }
-
+<script type="module" src="./main.js">
+   
 </script>
 
 </body>
 </html>
+
+
+
+
