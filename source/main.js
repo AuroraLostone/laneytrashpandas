@@ -107,4 +107,4 @@
 
 window.askQuestion = askQuestion;
 window.showScreen = showScreen;
-window.handleKeyDown = recallAllRaccoonImages;
+window.handleKeyDown =recallAllRaccoonImages;
